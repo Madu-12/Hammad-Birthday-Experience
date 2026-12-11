@@ -86,61 +86,10 @@ section{padding:90px 20px;position:relative;scroll-margin-top:20px}
 @keyframes popup{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
 @media(min-width:650px){.gallery{grid-template-columns:repeat(3,1fr);gap:20px}.gallery .photo:first-child{grid-column:span 2;aspect-ratio:8/5}}
 @media(max-width:600px){.letter-card{padding:25px 19px}.letter-body{font-size:14px;line-height:1.9}.reason-box{padding:25px 15px}.smile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.smile-card{padding:20px 10px;min-height:135px}.smile-card h3{font-size:19px}}
-
-/* BIRTHDAY CELEBRATION + LIVE RELATIONSHIP COUNTER */
-.birthday-celebration{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:35px 18px;background:radial-gradient(ellipse at 50% 45%,#3a281d 0%,#17121a 48%,#08080d 100%)}
-.birthday-inner{position:relative;z-index:2;width:min(100%,850px)}
-.birthday-kicker{color:var(--gold);font-size:10px;letter-spacing:5px;text-transform:uppercase}
-.birthday-title{font:600 clamp(48px,11vw,100px)/.98 'Cormorant Garamond',serif;color:#fff2d9;margin:22px 0;text-shadow:0 0 35px #d9bd8250}
-.birthday-title span{display:block;color:var(--gold);font-style:italic}
-.birthday-sub{color:#d4c6b1;font-size:14px;line-height:1.9;max-width:570px;margin:0 auto 28px}
-.birthday-balloons{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.birthday-balloon{position:absolute;bottom:-150px;width:44px;height:58px;border-radius:50% 50% 46% 46%;opacity:.8;animation:balloonRise linear infinite}
-.birthday-balloon:before{content:"";position:absolute;width:1px;height:75px;background:#e8d6b7aa;top:55px;left:50%}
-.birthday-balloon:after{content:"";position:absolute;bottom:-5px;left:calc(50% - 5px);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid currentColor}
-.birthday-balloon:nth-child(1){left:7%;background:#c69a65;color:#c69a65;animation-duration:13s}
-.birthday-balloon:nth-child(2){left:22%;background:#9d6c86;color:#9d6c86;animation-duration:16s;animation-delay:3s;transform:scale(.8)}
-.birthday-balloon:nth-child(3){left:76%;background:#d8bd82;color:#d8bd82;animation-duration:14s;animation-delay:1s}
-.birthday-balloon:nth-child(4){left:91%;background:#8e788f;color:#8e788f;animation-duration:17s;animation-delay:5s;transform:scale(.75)}
-.birthday-balloon:nth-child(5){left:48%;background:#b77d69;color:#b77d69;animation-duration:18s;animation-delay:7s;transform:scale(.7)}
-@keyframes balloonRise{0%{translate:0 0;rotate:-7deg}50%{translate:18px -55vh;rotate:8deg}100%{translate:-12px -125vh;rotate:-5deg}}
-.confetti{position:absolute;top:-15px;width:7px;height:13px;opacity:.8;animation:confettiFall 5s linear infinite}
-@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
-.birthday-next{margin-top:5px}
-.counter-section{padding:85px 20px}
-.counter-card{max-width:850px;margin:35px auto 0;padding:clamp(24px,5vw,48px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.015));text-align:center;box-shadow:0 25px 80px #0005}
-.counter-date{color:var(--muted);font-size:12px;letter-spacing:1px;margin:12px 0 28px}
-.counter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.counter-unit{padding:18px 8px;border:1px solid #d9bd8238;border-radius:15px;background:#d9bd820a}
-.counter-value{display:block;color:var(--gold);font:600 clamp(30px,6vw,52px)/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
-.counter-label{display:block;color:#aaa3a0;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-top:9px}
-.counter-note{color:#d5c9b8;font:italic 22px 'Cormorant Garamond',serif;margin-top:28px}
-@media(max-width:520px){.counter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.counter-unit{padding:16px 6px}.birthday-kicker{letter-spacing:3px}}
-
-
-#birthdayIntro{position:fixed;inset:0;z-index:2000;transition:opacity .8s ease,visibility .8s ease}
-#birthdayIntro.hide{opacity:0;visibility:hidden;pointer-events:none}
-
 </style>
 </head>
 <body>
 <div id="stars"></div><div class="ambient one"></div><div class="ambient two"></div>
-
-<div id="birthdayIntro" class="birthday-celebration">
-  <div class="birthday-balloons" aria-hidden="true">
-    <span class="birthday-balloon"></span><span class="birthday-balloon"></span>
-    <span class="birthday-balloon"></span><span class="birthday-balloon"></span>
-    <span class="birthday-balloon"></span>
-  </div>
-  <div class="birthday-inner">
-    <div class="birthday-kicker">A DAY MADE FOR YOU ✨</div>
-    <div style="font-size:clamp(35px,7vw,60px);margin:22px 0">🎂 🎈 🎉</div>
-    <h1 class="birthday-title">Happy Birthday<span>Hamad ❤️</span></h1>
-    <p class="birthday-sub">Today is all about you. May your day be filled with happiness, beautiful surprises and all the little things that make you smile. This little celebration is made with love, just for you. ❤️</p>
-    <button class="primary-btn birthday-next" id="birthdayContinue">LET THE SURPRISE BEGIN ✨</button>
-  </div>
-</div>
-
 <audio id="music" loop preload="auto"><source src="Alfaaz Hamza Malik x Zain Zohaib Official Visualiser.mp3" type="audio/mpeg"></audio>
 
 <div id="opening"><div class="open-content">
@@ -157,27 +106,6 @@ section{padding:90px 20px;position:relative;scroll-margin-top:20px}
 <h1>My Favourite<br><span>Person, Hamad.</span></h1>
 <p>If I could keep a thousand beautiful moments,<br>I would still want a thousand more with you. ❤️</p>
 <div class="gold-line"></div><p style="color:var(--gold);font-family:'Cormorant Garamond';font-size:23px">This little place belongs to you.</p></div></header>
-
-<section class="counter-section" id="our-time">
-  <div class="container">
-    <div class="center reveal">
-      <div class="eyebrow">OUR LITTLE TIMELINE · SINCE THE FIRST HELLO</div>
-      <h2 class="heading">Time Since <span class="gold">We First Talked</span></h2>
-      <p class="sub">From 25 September 2024, 10:57 PM — every second is part of our story. ❤️</p>
-    </div>
-    <div class="counter-card reveal">
-      <div style="font:italic 25px 'Cormorant Garamond';color:var(--gold)">Our first conversation</div>
-      <div class="counter-date">25 SEPTEMBER 2024 · 10:57 PM (PAKISTAN TIME)</div>
-      <div class="counter-grid" aria-live="off">
-        <div class="counter-unit"><span class="counter-value" id="countDays">0</span><span class="counter-label">Days</span></div>
-        <div class="counter-unit"><span class="counter-value" id="countHours">00</span><span class="counter-label">Hours</span></div>
-        <div class="counter-unit"><span class="counter-value" id="countMinutes">00</span><span class="counter-label">Minutes</span></div>
-        <div class="counter-unit"><span class="counter-value" id="countSeconds">00</span><span class="counter-label">Seconds</span></div>
-      </div>
-      <p class="counter-note">And our story keeps counting… ❤️</p>
-    </div>
-  </div>
-</section>
 
 <section id="memories"><div class="container"><div class="center reveal"><div class="eyebrow">CHAPTER ONE · OUR LITTLE WORLD</div><h2 class="heading">Little <span class="gold">Memories</span></h2><p class="sub">Seven little pictures, a thousand feelings.<br>Some moments deserve to stay forever. ✨</p></div>
 <div class="gallery reveal">
@@ -228,32 +156,6 @@ section{padding:90px 20px;position:relative;scroll-margin-top:20px}
 <script>
 /* OPENING AND MUSIC */
 const opening=document.getElementById('opening'),music=document.getElementById('music'),startBtn=document.getElementById('startBtn'),musicBtn=document.getElementById('musicBtn'),musicPlayer=document.getElementById('musicPlayer');
-
-/* FIRST BIRTHDAY SCREEN */
-const birthdayIntro=document.getElementById('birthdayIntro');
-document.getElementById('birthdayContinue').addEventListener('click',()=>{
-  birthdayIntro.classList.add('hide');
-  /* Continue directly into the website; don't leave the second opening screen blocking it. */
-  startBtn.click();
-});
-
-/* LIVE RELATIONSHIP COUNTER: 25 September 2024, 10:57 PM Pakistan time */
-const firstTalkDate= new Date('2024-09-25T22:57:00+05:00').getTime();
-function updateRelationshipCounter(){
-  const elapsed=Math.max(0,Date.now()-firstTalkDate);
-  const totalSeconds=Math.floor(elapsed/1000);
-  const days=Math.floor(totalSeconds/86400);
-  const hours=Math.floor((totalSeconds%86400)/3600);
-  const minutes=Math.floor((totalSeconds%3600)/60);
-  const seconds=totalSeconds%60;
-  document.getElementById('countDays').textContent=days.toLocaleString();
-  document.getElementById('countHours').textContent=String(hours).padStart(2,'0');
-  document.getElementById('countMinutes').textContent=String(minutes).padStart(2,'0');
-  document.getElementById('countSeconds').textContent=String(seconds).padStart(2,'0');
-}
-updateRelationshipCounter();
-setInterval(updateRelationshipCounter,1000);
-
 startBtn.addEventListener('click',async()=>{opening.classList.add('hide');document.getElementById('memories').scrollIntoView({behavior:'smooth'});try{await music.play();musicBtn.textContent='Ⅱ';musicPlayer.classList.add('playing')}catch(e){musicBtn.textContent='▶'}});
 musicBtn.addEventListener('click',async()=>{if(music.paused){try{await music.play();musicBtn.textContent='Ⅱ';musicPlayer.classList.add('playing')}catch(e){}}else{music.pause();musicBtn.textContent='▶';musicPlayer.classList.remove('playing')}});
 music.addEventListener('play',()=>musicPlayer.classList.add('playing'));music.addEventListener('pause',()=>musicPlayer.classList.remove('playing'));
@@ -305,4 +207,4 @@ function createHeart(){const h=document.createElement('div');h.className='floati
 setInterval(createHeart,1800);
 </script>
 </body>
-                                                                                                                                                            </html>
+</html>
