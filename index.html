@@ -86,6 +86,17 @@ section{padding:90px 20px;position:relative;scroll-margin-top:20px}
 @keyframes popup{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
 @media(min-width:650px){.gallery{grid-template-columns:repeat(3,1fr);gap:20px}.gallery .photo:first-child{grid-column:span 2;aspect-ratio:8/5}}
 @media(max-width:600px){.letter-card{padding:25px 19px}.letter-body{font-size:14px;line-height:1.9}.reason-box{padding:25px 15px}.smile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.smile-card{padding:20px 10px;min-height:135px}.smile-card h3{font-size:19px}}
+
+/* RELATIONSHIP TIMER */
+.time-card{max-width:700px;margin:35px auto 0;padding:35px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 25px 80px rgba(0,0,0,.25)}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.time-unit{padding:18px 5px;border:1px solid #d9bd8230;border-radius:13px;background:#ffffff08}
+.time-unit strong{display:block;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:clamp(27px,6vw,45px);font-weight:600;font-variant-numeric:tabular-nums}
+.time-unit span{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:7px}
+.time-note{color:var(--gold);font-size:10px;letter-spacing:2px}
+.time-love{color:#d8d0c3;font-family:'Cormorant Garamond',serif;font-size:22px;margin-top:15px}
+@media(max-width:420px){.time-grid{gap:6px}.time-unit{padding:15px 2px}.time-unit span{font-size:8px;letter-spacing:1px}}
+
 </style>
 </head>
 <body>
@@ -106,6 +117,21 @@ section{padding:90px 20px;position:relative;scroll-margin-top:20px}
 <h1>My Favourite<br><span>Person, Hamad.</span></h1>
 <p>If I could keep a thousand beautiful moments,<br>I would still want a thousand more with you. ❤️</p>
 <div class="gold-line"></div><p style="color:var(--gold);font-family:'Cormorant Garamond';font-size:23px">This little place belongs to you.</p></div></header>
+
+<section id="our-time"><div class="container center reveal">
+<div class="eyebrow">OUR STORY · SINCE THE FIRST HELLO</div>
+<h2 class="heading">Time <span class="gold">With You</span></h2>
+<p class="sub">Since our very first conversation. Every second is a little part of our story. ❤️</p>
+<div class="time-card"><div class="time-grid">
+<div class="time-unit"><strong id="days">0</strong><span>DAYS</span></div>
+<div class="time-unit"><strong id="hours">0</strong><span>HOURS</span></div>
+<div class="time-unit"><strong id="minutes">0</strong><span>MINUTES</span></div>
+<div class="time-unit"><strong id="seconds">0</strong><span>SECONDS</span></div>
+</div><div class="gold-line"></div>
+<p class="time-note">25 SEPTEMBER 2024 · 10:57 PM</p>
+<p class="time-love">And every second is worth remembering. ❤️</p></div>
+</div></section>
+
 
 <section id="memories"><div class="container"><div class="center reveal"><div class="eyebrow">CHAPTER ONE · OUR LITTLE WORLD</div><h2 class="heading">Little <span class="gold">Memories</span></h2><p class="sub">Seven little pictures, a thousand feelings.<br>Some moments deserve to stay forever. ✨</p></div>
 <div class="gallery reveal">
@@ -156,7 +182,7 @@ section{padding:90px 20px;position:relative;scroll-margin-top:20px}
 <script>
 /* OPENING AND MUSIC */
 const opening=document.getElementById('opening'),music=document.getElementById('music'),startBtn=document.getElementById('startBtn'),musicBtn=document.getElementById('musicBtn'),musicPlayer=document.getElementById('musicPlayer');
-startBtn.addEventListener('click',async()=>{opening.classList.add('hide');document.getElementById('memories').scrollIntoView({behavior:'smooth'});try{await music.play();musicBtn.textContent='Ⅱ';musicPlayer.classList.add('playing')}catch(e){musicBtn.textContent='▶'}});
+startBtn.addEventListener('click',async()=>{opening.classList.add('hide');document.getElementById('our-time').scrollIntoView({behavior:'smooth'});try{await music.play();musicBtn.textContent='Ⅱ';musicPlayer.classList.add('playing')}catch(e){musicBtn.textContent='▶'}});
 musicBtn.addEventListener('click',async()=>{if(music.paused){try{await music.play();musicBtn.textContent='Ⅱ';musicPlayer.classList.add('playing')}catch(e){}}else{music.pause();musicBtn.textContent='▶';musicPlayer.classList.remove('playing')}});
 music.addEventListener('play',()=>musicPlayer.classList.add('playing'));music.addEventListener('pause',()=>musicPlayer.classList.remove('playing'));
 
@@ -179,7 +205,11 @@ const reasons=[
 "You are thoughtful in little ways.","You make me feel close even from far away.","You turn random chats into memories.","You make my heart smile.","You are genuinely special to me.","You make every little thing count.","You are my favourite person, simply.","You make me feel blessed.","You make me laugh at the smallest things.","You are a beautiful part of my life.",
 "You make every day worth remembering.","You have a way of making things okay.","You are my favourite reason to smile.","You make me feel appreciated.","You are wonderfully you.","You make my world less ordinary.","You make every memory sweeter.","You are someone I never want to take for granted.","You make me believe in beautiful moments.","You make distance feel less important.",
 "You are a blessing in my life.","You make me feel special.","You are my favourite conversation.","You make every little celebration better.","You have a smile I adore.","You make me feel calm.","You make me excited for the future.","You are worth celebrating every day.","You make my life happier.","You are my favourite person to annoy.",
-"You make me feel understood without many words.","You make every moment count.","You are the reason behind many smiles.","You make my days more beautiful.","You are irreplaceable in your own way.","You are you, and that's my favourite reason."
+"You make me feel understood without many words.","You make every moment count.","You are the reason behind many smiles.","You make my days more beautiful.","You are irreplaceable in your own way.","You are you, and that's my favourite reason.",
+"You make even the simplest conversations unforgettable.",
+"You are the person I want to share my happiest moments with.",
+"You make my heart feel full with the smallest gestures.",
+"Because no list could ever explain how much you mean to me."
 ];
 let reasonIndex=-1;
 const reasonText=document.getElementById('reasonText'),reasonNumber=document.getElementById('reasonNumber'),reasonGrid=document.getElementById('reasonGrid');
@@ -190,12 +220,12 @@ document.getElementById('showAllReasons').addEventListener('click',()=>{reasonGr
 
 /* SIX MESSAGES */
 const messages={
-sad:{emoji:'🌷',title:"When You're Sad",text:"Meri jaan, please yaad rakhna ke har din ek jaisa nahi hota. Tumhari feelings important hain. Thora sa rest karna, apna khayal rakhna, aur yaad rakhna ke tum bohat special ho. I wish tumhari har udaasi khushi mein badal jaye. ❤️"},
-miss:{emoji:'🥺',title:"When You Miss Me",text:"Agar mujhe miss kar rahi ho, toh bas hamari achi memories yaad kar lena. Dooriyan sirf distance hoti hain, feelings nahi. Tum meri favourite person ho, aur tumhari yaad hamesha mere saath rehti hai. 💗"},
-smile:{emoji:'😊',title:"When You Need a Smile",text:"Ek choti si reminder: tumhari smile bohat precious hai. Toh ab thora sa smile kar do, chahe meri kisi silly baat par hi sahi. Aur haan, tumhari hansi mujhe bohat pasand hai. ✨"},
-alone:{emoji:'🫶',title:"When You Feel Alone",text:"Kabhi kabhi sab kuch thora overwhelming lagta hai. Aise waqt mein apne aap ko time dena. Tum important ho, tumhari baat important hai, aur tum care deserve karti ho. Please kabhi apni value mat bhoolna. ❤️"},
-motivation:{emoji:'🌟',title:"When You Need Motivation",text:"Mujhe pata hai tum bohat kuch kar sakti ho. Har cheez ek din mein perfect hona zaroori nahi. Bas chotay chotay steps leti rehna. I believe in your abilities, and I hope tum khud par bhi utna hi yaqeen rakho. 💝"},
-because:{emoji:'💌',title:"Just Because",text:"Koi special reason nahi, bas dil kiya tumhein yaad dilane ka ke tum meri life ka bohat pyara hissa ho. Thank you for being you. Tumhari presence mere liye bohat matter karti hai. Love you! ❤️"}
+sad:{emoji:'🌷',title:"When You're Sad",text:"Meri jaan, please yaad rakhna ke har din ek jaisa nahi hota. Aapki feelings important hain. Thora sa rest karna, apna khayal rakhna, aur yaad rakhna ke aap bohat special ho. I wish aapki har udaasi khushi mein badal jaye. ❤️"},
+miss:{emoji:'🥺',title:"When You Miss Me",text:"Agar mujhe miss kar rahe ho, toh bas hamari achi memories yaad kar lena. Dooriyan sirf distance hoti hain, feelings nahi. Aap mere favourite person ho Hamad, aur aapki yaad hamesha mere saath rehti hai. 💗"},
+smile:{emoji:'😊',title:"When You Need a Smile",text:"Ek choti si reminder: Aapki smile bohat precious hai. Toh ab thora sa smile kar do, chahe meri kisi silly baat par hi sahi. Aur haan, aapki hansi mujhe bohat pasand hai. ✨"},
+alone:{emoji:'🫶',title:"When You Feel Alone",text:"Kabhi kabhi sab kuch thora overwhelming lagta hai. Aise waqt mein apne aap ko time dena. aap important ho, aapki baat important hai, aur aap care deserve karte ho. Please kabhi apni value mat bhoolna. ❤️"},
+motivation:{emoji:'🌟',title:"When You Need Motivation",text:"Mujhe pata hai aap bohat kuch kar sakte ho. Har cheez ek din mein perfect hona zaroori nahi. Bas chotay chotay steps lete rehna. I believe in your abilities, and I hope aap khud par bhi utna hi yaqeen rakho. 💝"},
+because:{emoji:'💌',title:"Just Because",text:"Koi special reason nahi, bas dil kiya aapko yaad dilane ka ke aap meri life ka bohat pyara hissa ho. Thank you for being you. aapki presence mere liye bohat matter karti hai. Love you! ❤️"}
 };
 const popup=document.getElementById('messagePopup');
 function showMessage(key){const m=messages[key];if(!m)return;document.getElementById('popupEmoji').textContent=m.emoji;document.getElementById('popupTitle').textContent=m.title;document.getElementById('popupText').textContent=m.text;popup.classList.add('show')}
@@ -205,6 +235,22 @@ popup.addEventListener('click',e=>{if(e.target===popup)closeMessage()});
 /* FLOATING HEARTS */
 function createHeart(){const h=document.createElement('div');h.className='floating-heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*17)+'px';h.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),11000)}
 setInterval(createHeart,1800);
+
+/* LIVE RELATIONSHIP COUNTER */
+const firstConversation = new Date('2024-09-25T22:57:00+05:00').getTime();
+function updateRelationshipTime(){
+  let difference=Math.max(0,Date.now()-firstConversation);
+  const days=Math.floor(difference/86400000); difference%=86400000;
+  const hours=Math.floor(difference/3600000); difference%=3600000;
+  const minutes=Math.floor(difference/60000);
+  const seconds=Math.floor((difference%60000)/1000);
+  document.getElementById('days').textContent=days;
+  document.getElementById('hours').textContent=hours;
+  document.getElementById('minutes').textContent=minutes;
+  document.getElementById('seconds').textContent=seconds;
+}
+updateRelationshipTime();
+setInterval(updateRelationshipTime,1000);
 </script>
 </body>
-</html>
+                                 </html>
